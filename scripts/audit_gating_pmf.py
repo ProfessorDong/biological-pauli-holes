@@ -24,8 +24,10 @@ Sets (current trajectories unless stated):
   pooled             all 45 windows of the three replicas in one MBAR
   pooled_first_half, pooled_second_half
                      the same with the first or second half of each window's retained series
-  stored_original    the pmf.dat files written by umbrella_pmf.py (replica 1; for WT, L754A and
-                     I553A they are in _RTX4060_rep1_archive_2026-08-10, the superseded runs)
+  stored_original    the PMF files written by umbrella_pmf.py before release v1.2.1 (replica 1; for
+                     WT, L754A and I553A they are in _RTX4060_rep1_archive_2026-08-10, the
+                     superseded runs). In trees where v1.2.1 has rewritten pmf.dat, they
+                     are kept as pmf_pre_v1.2.1.dat, which this script reads when it exists.
 
 For every set and descriptor the Pearson R over the seven-system panel against ln KIE(10 C) and
 ln[KIE(10 C)/KIE(40 C)] is reported with its exhaustive two-sided permutation p over all
@@ -135,7 +137,8 @@ def main():
     stored = {}
     for s in SYSTEMS:
         d = STORED_DIR[s]
-        st = np.loadtxt(d / 'pmf.dat')
+        f = d / 'pmf_pre_v1.2.1.dat'            # pre-v1.2.1 file kept beside a regenerated pmf.dat
+        st = np.loadtxt(f if f.exists() else d / 'pmf.dat')
         stored[s] = descriptors(st[:, 0], st[:, 1] - st[:, 1].min())
         res, n = pmf([d], targets=('original', 'unbiased'))
         o = res['original']
@@ -143,7 +146,7 @@ def main():
         result['stored_reproduction'][s] = dict(
             directory=str(d.relative_to(Path(_REPO))), max_abs_dW_original_call_vs_stored_kcal=dev,
             original_call=o['desc'], unbiased_target=res['unbiased']['desc'], **n)
-        print(f'  stored {s:6s}: original call reproduces pmf.dat to {dev:.1e} kcal/mol; '
+        print(f'  stored {s:6s}: original call reproduces the stored file to {dev:.1e} kcal/mol; '
               f'r0 {o["desc"]["r_DA0_A"]:.2f} (original) vs {res["unbiased"]["desc"]["r_DA0_A"]:.2f} (unbiased)',
               flush=True)
     result['sets']['stored_original'] = stored

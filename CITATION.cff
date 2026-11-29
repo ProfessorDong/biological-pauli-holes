@@ -27,8 +27,11 @@ identifiers:
     value: "10.5281/zenodo.22927663"
     description: "Concept DOI for the archived release series; Git commits may contain subsequent work"
   - type: doi
+    value: "10.5281/zenodo.24574256"
+    description: "Archived release v1.2.1, the calculation snapshot for the article (Git commit 933aa6c)"
+  - type: doi
     value: "10.5281/zenodo.24544928"
-    description: "Archived release v1.2.0, the calculation snapshot for the article (Git commit 904a9d0)"
+    description: "Archived release v1.2.0, which predates the recomputation scripts and the PMF target-state fix"
   - type: doi
     value: "10.5281/zenodo.22947653"
     description: "Archived release v1.1.0, which predates later checks and the sensitivity analyses"

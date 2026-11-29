@@ -67,6 +67,17 @@ which the production scripts read through `PAULI_ROOT`. The driving scripts are
 `psens_proS_summary.py` and `psens_scalar_spearman.py` run from a checkout; the
 others need the primary data.
 
+## Recomputation scripts
+
+`results/audit_2026_11/` holds values recomputed by ten scripts, `scripts/audit_*.py` and
+`scripts/stage5_resolution.py`. Each first reproduces the published value it revisits, then writes
+one JSON file. `audit_gating_pmf.py` computes the potentials of mean force with the unbiased target
+state, which `scripts/umbrella_pmf.py` also uses from release v1.2.1 on. In the primary-data archive,
+each `pmf.dat` is written by that script; the files written by earlier versions are kept beside them
+as `pmf_pre_v1.2.1.dat`, which `audit_gating_pmf.py` reads to document the difference.
+`results/sapt_demo/sapt_exch_scan.csv` is the SAPT0 scan of the stacked water pair used as a
+curvature benchmark.
+
 ## Paths
 
 Scripts locate the repository from their own location, so a checkout works
@@ -137,5 +148,5 @@ Code is MIT (`LICENSE`); the numerical results under `results/` are CC BY 4.0
 
 ## Citing
 
-See `CITATION.cff`. The calculation snapshot for the article is release v1.2.0
-(doi:10.5281/zenodo.24544928). The paper reference will be added on acceptance.
+See `CITATION.cff`. The calculation snapshot for the article is release v1.2.1
+(doi:10.5281/zenodo.24574256). The paper reference will be added on acceptance.
