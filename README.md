@@ -171,5 +171,5 @@ Code is MIT (`LICENSE`); the numerical results under `results/` are CC BY 4.0
 
 ## Citing
 
-See `CITATION.cff`. The calculation snapshot for the article is release v1.2.1
-(doi:10.5281/zenodo.24574256). The paper reference will be added on acceptance.
+See `CITATION.cff`. The calculation snapshot for the article is release v1.2.2
+(doi:10.5281/zenodo.24666906). The paper reference will be added on acceptance.
