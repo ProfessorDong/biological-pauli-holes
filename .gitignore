@@ -44,6 +44,12 @@
 #  The water-pair SAPT0 scan is written as CSV by scripts/sapt_exch_curvature.py.
 !/results/sapt_demo/sapt_exch_scan.csv
 
+# ---- the written analysis plans of the two tests and the protonation-model declaration ----
+#  Written before the analyses they govern; first committed in release v1.2.2 (see README).
+!/results/reactive_geometry/PREREGISTRATION.md
+!/results/ensemble_fluctuation/PREREGISTRATION.md
+!/results/protonation_sensitivity/DECLARATION.md
+
 # ---- re-deny: runs the project has formally invalidated ----
 #  Recursive: these directories occur nested (e.g. results/ensemble_fluctuation/
 #  _INVALID_V750A_wrong_atoms_2026-09-17/), not only at the top level.

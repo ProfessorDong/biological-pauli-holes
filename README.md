@@ -67,6 +67,29 @@ which the production scripts read through `PAULI_ROOT`. The driving scripts are
 `psens_proS_summary.py` and `psens_scalar_spearman.py` run from a checkout; the
 others need the primary data.
 
+## Analysis plans
+
+Three plans are published verbatim, each fixed in writing before the analysis it governs:
+
+- `results/reactive_geometry/PREREGISTRATION.md`: the static test of the fragment-separation
+  curvature. It is dated 2026-08-11, before any curvature at the clamped geometries was computed.
+- `results/ensemble_fluctuation/PREREGISTRATION.md`: the fluctuation test, written after the static
+  result and before any multi-configuration curvature existed. Its file is dated 2026-08-12.
+- `results/protonation_sensitivity/DECLARATION.md`: the protonation-state sensitivity analysis
+  (model P). It is dated 2026-11-24, before any model-P simulation existed.
+
+They were not committed when they were written, because this repository admits files only by
+explicit rule and none admitted them. They are added unchanged in release v1.2.2, so the commit date
+does not time-stamp them. The plans use the names and numbering of the time; for example,
+`k_exch^bio` is the fragment-separation curvature. Their SHA256 sums, the same as those of the
+copies in the primary-data archives:
+
+```
+5fc725b4862444e6ed87511ebce6856fcd8e00a086c28fdbe42e3a356dc6f621  results/reactive_geometry/PREREGISTRATION.md
+7277045eb8feef1be31a8e56291699e773f6141b323c89dff6078b7a9de19f0f  results/ensemble_fluctuation/PREREGISTRATION.md
+06bbeb4f11552963eafd0b7b403662ea6368230417caf2f23c2593a3e59ffebb  results/protonation_sensitivity/DECLARATION.md
+```
+
 ## Recomputation scripts
 
 `results/audit_2026_11/` holds values recomputed by ten scripts, `scripts/audit_*.py` and
